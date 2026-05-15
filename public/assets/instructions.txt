@@ -1,0 +1,2 @@
+Please place your sprite sheets (sword_idle.png, sword_walk.png, etc.) in this folder.
+Current configuration assumes 128x128 frames.

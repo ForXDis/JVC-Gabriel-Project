@@ -1,0 +1,6 @@
+{
+  "name": "Arithmancer's Bug Bash",
+  "description": "A 2D platformer and turn-based math combat game where a programmer fights bugs using logic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
