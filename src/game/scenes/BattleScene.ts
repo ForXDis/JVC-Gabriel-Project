@@ -72,9 +72,14 @@ export default class BattleScene extends Phaser.Scene {
     const { width, height } = this.scale;
     const centerX = width / 2;
     
-    // Background (ensure it's behind everything)
-    for (let i = 1; i <= 7; i++) {
-        this.add.image(centerX, height, `map_bg_${i}`).setOrigin(0.5, 1).setDisplaySize(width, height).setDepth(-100 + i);
+    // Background parallax layers (beautiful cityscape)
+    // Layer 1 is fixed (sky), layers 2-7 have parallax effect
+    this.add.image(centerX, 0, 'map_bg_1').setOrigin(0.5, 0).setDisplaySize(width, height).setDepth(-100);
+    
+    for (let i = 2; i <= 7; i++) {
+        const factor = 0.05 * (i - 1);
+        const bg = this.add.tileSprite(centerX, height, width * 2, height, `map_bg_${i}`);
+        bg.setOrigin(0.5, 1).setScrollFactor(factor).setDisplaySize(width, height).setDepth(-100 + i);
     }
     
     // Bottom grass area (using a tile if available)

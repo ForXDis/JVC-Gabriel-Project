@@ -122,16 +122,14 @@ export default class ExplorationScene extends Phaser.Scene {
     const worldWidth = 2000;
     const { width, height } = this.scale;
     
-    this.cameras.main.setBackgroundColor('#87ceeb'); // Sky blue
-
     // Parallax background layers (using the new 7-layer city assets)
-    // Layer 1 is the farthest (sky/clouds), Layer 7 is the closest buildings
-    this.add.tileSprite(0, 0, width, height, 'map_bg_1').setOrigin(0, 0).setScrollFactor(0).setDepth(-100);
+    // Layer 1 is the farthest (fixed sky), layers 2-7 scroll with parallax effect
+    this.add.image(0, 0, 'map_bg_1').setOrigin(0, 0).setScrollFactor(0).setDepth(-100).setDisplaySize(width, height);
+    
     for (let i = 2; i <= 7; i++) {
         const factor = 0.05 * (i - 1);
-        // We create a wider tileSprite so it scrolls further without repeating weirdly
-        const bg = this.add.tileSprite(0, height, worldWidth * 2, 600, `map_bg_${i}`);
-        bg.setOrigin(0, 1).setScrollFactor(factor).setDepth(-100 + i).setScale(height / 600);
+        const bg = this.add.tileSprite(0, height, width * 2, height, `map_bg_${i}`);
+        bg.setOrigin(0, 1).setScrollFactor(factor).setDepth(-100 + i).setDisplaySize(width, height);
     }
     
     // Scattered Clouds
